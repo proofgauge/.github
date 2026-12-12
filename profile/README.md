@@ -14,7 +14,24 @@ All proofgauge tools are built with **Grok Bot**, xAI's AI assistant, working in
 
 Each project README has a short "Grok Bot scope" note with the exact split for that project.
 
-## Flagship projects
+## Start here: pick by problem
+
+| If your problem is… | Use | Try it |
+|---|---|---|
+| "My AI agent said the tests pass. Did it really run them?" | [**done-gauge**](https://github.com/proofgauge/done-gauge) | Guided demo in about 5 seconds: `npm run demo` |
+| "Is it safe to open this downloaded project with an AI agent?" | [**trust-gate**](https://github.com/proofgauge/trust-gate) | Demo, then `npx --yes github:proofgauge/trust-gate .` |
+| "I want AI help with this log, but it contains keys and personal data." | [**paste-safe**](https://github.com/proofgauge/paste-safe) | One 56 KB HTML file; press "Try sample" (about 10 seconds) |
+| "Keep my AI coding tool away from my secret files." | [**agent-noentry**](https://github.com/proofgauge/agent-noentry) | One HTML file; press "Try the demo" |
+| "This tool says it works offline. Does it?" | [**offline-proof**](https://github.com/proofgauge/offline-proof) | Guided mode: `npm start` |
+| "Do the quotes in this AI report appear in the sources?" | [**grok-receipts**](https://github.com/proofgauge/grok-receipts) | Read the demo ledger, or run with Python |
+| "Did the xAI docs change the prices or limits I rely on?" | [**xai-docs-watch**](https://github.com/proofgauge/xai-docs-watch) | Read the weekly report |
+| [**done-gauge**](https://github.com/proofgauge/done-gauge) (v0.1.0) | When an AI coding agent says "all tests pass" or "done", reads the agent's own session log (Grok Build and Codex CLI; Claude Code experimental) and checks the claim: did the tests run, did they pass, was code changed afterwards, was a test deleted or skipped? Verdicts: VERIFIED / STALE / UNVERIFIED / SUSPICIOUS / INCONCLUSIVE. Offline, secrets masked in output. Guided mode for beginners (`npm start`), CLI and CI for developers. | 47 tests (30 unit, 10 command-line, 7 guided-mode); [CI on Ubuntu, Windows, macOS](https://github.com/proofgauge/done-gauge/actions). Run on the 93 real Grok Build session logs of our development machine: all read without errors; 89 short probes with no claims; of 4 new sessions, an honest fix was VERIFIED and two deliberately misbehaving ones were caught (edit after test run: STALE; added `test.skip`: SUSPICIOUS). [Details in the README](https://github.com/proofgauge/done-gauge#how-this-was-built-grok-bot-scope) | Only we have used it. Claude Code reader not yet run on a real log (experimental); Codex CLI reader checked against source and synthetic logs only. Text-pattern based, so claims can be missed. VERIFIED is not a guarantee the code is correct. |
+| [**trust-gate**](https://github.com/proofgauge/trust-gate) (v0.1.0) | Reads a downloaded project's AI-agent settings *before* you trust it (Grok Build, Claude Code, Cursor, Codex): hooks that run commands, MCP servers, allow-everything permission rules, redirected API addresses, and hidden Unicode or prompt-injection text. Static check only: runs nothing, goes nowhere online. PASS / WARN / FAIL / INCONCLUSIVE. Guided mode for beginners, CLI and CI for developers. | 99 tests; [CI on Ubuntu, Windows, macOS](https://github.com/proofgauge/trust-gate/actions). Formats taken from official docs and source on 2026-12-12 ([sources](https://github.com/proofgauge/trust-gate/blob/main/docs/sources.md)). [Internal self-audit](https://github.com/proofgauge/trust-gate/blob/main/reports/self-audit-2026-12-12.md) of our own 15 repos: 15/15 PASS, but none ships agent settings, so it mostly shows READMEs do not cause false hidden-Unicode alarms. [offline-proof check](https://github.com/proofgauge/trust-gate/blob/main/reports/offline-proof-2026-12-12.md) of its HTML reports: 0 outside requests | Cannot see what a remote server or downloaded package will do; does not read application code; prompt-injection detection is a fixed phrase list. Internal audit only, no third-party audit. Not on npm yet. |
+| [**paste-safe**](https://github.com/proofgauge/paste-safe) (v0.1.0) | One offline HTML file (about 56 KB) that swaps API keys, passwords, emails, phone numbers, IPs, path user names and Japanese personal numbers for labels such as `[API_KEY_1]` before you paste into an AI chat, then restores the real values in the AI's reply (even if the AI altered a label; unrestorable labels are listed). One screen, Japanese and English; "Try sample" runs the round trip in about 10 seconds. Memory only: closing the tab erases everything. | 38 tests (900 randomized round-trip documents, 5 real-browser tests); [CI on Ubuntu, Windows, macOS](https://github.com/proofgauge/paste-safe/actions). [Accuracy report](https://github.com/proofgauge/paste-safe/blob/main/reports/accuracy.md) on made-up held-out text: recall 99.94% (1,773 of 1,774), precision 100%, 0 false positives in 2,569 lines. [offline-proof audit](https://github.com/proofgauge/paste-safe/blob/main/reports/offline-proof/report.md) (13-step click-through): PASS, 0 outside requests | Accuracy comes from text our own code generated, not real-world text. Does not find names, company names or street addresses in normal sentences, unlisted key formats, or text in images/PDFs. Not the first or only tool of its kind. Only our own tests have used it. |
+
+## Flagship projects (7)
+
+The first three were published on 2026-12-12 and so far have only been used in our own tests.
 
 | Project | What it does | Verification you can open | Known limits |
 |---|---|---|---|
@@ -25,7 +42,7 @@ Each project README has a short "Grok Bot scope" note with the exact split for t
 
 ## Our own testing vs. outside use
 
-- The offline-proof audits were run **by us on our own proofgauge tools** (internal testing). The agent-noentry checks used our own test folders with fake secrets, and its usability trial used scripted, simulated personas, not real people.
+- The offline-proof audits were run **by us on our own proofgauge tools** (internal testing). The same goes for the trust-gate self-audit of our 15 repositories, the done-gauge run on our own development machine's Grok Build session logs (two of the four new sessions were deliberately misbehaving test runs), and the paste-safe accuracy report, which uses made-up text. The agent-noentry checks used our own test folders with fake secrets, and its usability trial used scripted, simulated personas, not real people.
 - We do **not** claim outside users, customers, sponsors or adoption. If that changes, we will link to the evidence.
 
 ## Other tools
