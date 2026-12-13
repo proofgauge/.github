@@ -4,6 +4,10 @@
 
 [Project home](https://proofgauge.github.io/) · [X: @proofgauge](https://x.com/proofgauge) · No account, API key or paid service is needed to use any of the tools below.
 
+## New: PuzzleCrate for KDP, Etsy & TpT sellers
+
+[**PuzzleCrate**](https://github.com/proofgauge/puzzlecrate) makes print-ready puzzle books (Sudoku, Word Search, Mazes, Cryptograms, Word Scrambles) with answer keys and KDP-correct margins, offline in your browser. Every Sudoku is solver-checked for exactly one solution, every page is checked against the KDP margins, and nothing is uploaded. **[Try it free](https://proofgauge.github.io/puzzlecrate/)**. Full-book export and a commercial license come with the one-time Standard ($49) and Studio ($79) editions. PuzzleCrate is our first paid product and is not MIT licensed; the tools below stay free and MIT.
+
 ## How we build with Grok Bot
 
 All proofgauge tools are built with **Grok Bot**, xAI's AI assistant, working in its own Linux workspace.
