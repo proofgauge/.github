@@ -4,9 +4,11 @@
 
 [Project home](https://proofgauge.github.io/) · [X: @proofgauge](https://x.com/proofgauge) · No account, API key or paid service is needed to use any of the tools below.
 
-## New: PuzzleCrate for KDP, Etsy & TpT sellers
+## New: paid tools for KDP, Etsy & TpT sellers
 
 [**PuzzleCrate**](https://github.com/proofgauge/puzzlecrate) makes print-ready puzzle books (Sudoku, Word Search, Mazes, Cryptograms, Word Scrambles) with answer keys and KDP-correct margins, offline in your browser. Every Sudoku is solver-checked for exactly one solution, every page is checked against the KDP margins, and nothing is uploaded. **[Try it free](https://proofgauge.github.io/puzzlecrate/)**. Full-book export and a commercial license come with the one-time Standard ($49) and Studio ($79) editions. PuzzleCrate is our first paid product and is not MIT licensed; the tools below stay free and MIT.
+
+[**PlannerCrate**](https://github.com/proofgauge/plannercrate) makes beautiful, fully hyperlinked digital planners (PDFs where every tab, month, week and day is a tappable link) for GoodNotes, Notability and tablets, offline in your browser. Before you download, it re-reads the finished PDF and checks that every link works and is big enough to tap, and nothing is uploaded. **[Try it free](https://proofgauge.github.io/plannercrate/)**. Full planners and a commercial license come with the one-time Standard ($29) and Studio ($49) editions. PlannerCrate and PuzzleCrate are paid tools and are not MIT licensed; the tools below stay free and MIT.
 
 ## How we build with Grok Bot
 
